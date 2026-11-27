@@ -114,12 +114,14 @@ namespace BookReviewApp.Web.Controllers
             if (user == null || !user.IsActive)
             {
                 ModelState.AddModelError("", "Invalid credentials or inactive account.");
+                TempData["ErrorMessage"] = "Invalid credentials or inactive account.";
                 return View(model);
             }
 
             if (!user.EmailConfirmed)
             {
                 ModelState.AddModelError("", "Please confirm your email before logging in.");
+                TempData["ErrorMessage"] = "Please confirm your email before logging in.";
                 return View(model);
             }
 
@@ -127,6 +129,7 @@ namespace BookReviewApp.Web.Controllers
             if (!valid)
             {
                 ModelState.AddModelError("", "Invalid credentials.");
+                TempData["ErrorMessage"] = "Invalid credentials.";
                 return View(model);
             }
 
