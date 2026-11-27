@@ -1,10 +1,9 @@
 using BookReviewApp.Data.Context;
 using BookReviewApp.Domain.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using System.Security.Cryptography;
-using System.Text;
 
 namespace BookReviewApp.Data.Seed
 {
@@ -43,12 +42,13 @@ namespace BookReviewApp.Data.Seed
 
         private static async Task SeedSampleDataAsync(ApplicationDbContext context)
         {
+            var passwordHasher = new PasswordHasher<User>();
+
             // Seed default admin user
             var adminUser = new User
             {
                 Email = "admin@bookreview.com",
                 Username = "admin",
-                PasswordHash = HashPassword("Admin123!"),
                 FirstName = "Admin",
                 LastName = "User",
                 Role = "Admin",
@@ -57,6 +57,7 @@ namespace BookReviewApp.Data.Seed
                 IsAdmin = true,
                 CreatedDate = DateTime.UtcNow
             };
+            adminUser.PasswordHash = passwordHasher.HashPassword(adminUser, "Admin123!");
 
             if (!context.Users.Any(u => u.Email == adminUser.Email))
             {
@@ -71,22 +72,25 @@ namespace BookReviewApp.Data.Seed
                 "ModernistReader", "WizardingFan", "HorrorObsessed", "MysteryAddict", "RetroReader", "CasualReader",
                 "GoldenAgeFan", "WesterosLover", "RomanceReader"
             };
+            const string reviewerDemoPassword = "Reader123!";
             var users = new List<User>();
             foreach (var name in reviewerNames)
             {
                 if (!context.Users.Any(u => u.Username == name))
                 {
-                    users.Add(new User
+                    var reviewer = new User
                     {
                         Username = name,
                         Email = $"{name.ToLower()}@example.com",
-                        PasswordHash = "hashedpassword",
                         FirstName = name,
                         LastName = "Reviewer",
                         Role = "User",
                         IsActive = true,
-                    CreatedDate = DateTime.UtcNow
-                    });
+                        EmailConfirmed = true,
+                        CreatedDate = DateTime.UtcNow
+                    };
+                    reviewer.PasswordHash = passwordHasher.HashPassword(reviewer, reviewerDemoPassword);
+                    users.Add(reviewer);
                 }
             }
             if (users.Count > 0)
@@ -294,15 +298,6 @@ namespace BookReviewApp.Data.Seed
             context.Categories.RemoveRange(await context.Categories.ToListAsync());
             context.Users.RemoveRange(await context.Users.ToListAsync());
             await context.SaveChangesAsync();
-        }
-
-        private static string HashPassword(string password)
-        {
-            using (var sha256 = SHA256.Create())
-            {
-                var hashedBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(password));
-                return Convert.ToBase64String(hashedBytes);
-            }
         }
     }
 }
