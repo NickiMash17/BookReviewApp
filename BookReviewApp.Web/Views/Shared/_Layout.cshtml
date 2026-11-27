@@ -10,6 +10,20 @@
     <title>@ViewData["Title"] - Book Review App</title>
     <meta name="description" content="Discover, review, and share your favorite books with our community of book lovers." />
     <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
+    @{
+        var pageTitle = $"{ViewData["Title"]} - Book Review App";
+        var shareImageUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/images/placeholder.jpg";
+        var pageUrl = $"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.Path}";
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="@pageTitle" />
+    <meta property="og:description" content="Discover, review, and share your favorite books with our community of book lovers." />
+    <meta property="og:image" content="@shareImageUrl" />
+    <meta property="og:url" content="@pageUrl" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@pageTitle" />
+    <meta name="twitter:description" content="Discover, review, and share your favorite books with our community of book lovers." />
+    <meta name="twitter:image" content="@shareImageUrl" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/BookReviewApp.Web.styles.css" asp-append-version="true" />

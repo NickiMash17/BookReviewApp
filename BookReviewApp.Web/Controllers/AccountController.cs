@@ -306,65 +306,17 @@ namespace BookReviewApp.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
+        public IActionResult ForgotPassword(ForgotPasswordViewModel model)
         {
-            try
-            {
-                if (!ModelState.IsValid)
-                    return View(model);
-                
-                var user = await _userService.GetUserByEmailAsync(model.Email);
-                if (user == null)
-                {
-                    TempData["SuccessMessage"] = "If this email exists, you will receive a reset link.";
-                    return RedirectToAction("Login");
-                }
-                
-                // For demo: redirect to ResetPassword with email as query param
-                return RedirectToAction("ResetPassword", new { email = model.Email });
-            }
-            catch (Exception ex)
-            {
-                return HandleError(ex, "An error occurred while processing your password reset request.");
-            }
-        }
+            if (!ModelState.IsValid)
+                return View(model);
 
-        [HttpGet]
-        public IActionResult ResetPassword(string email)
-        {
-            if (string.IsNullOrEmpty(email))
-                return RedirectToAction("ForgotPassword");
-            
-            var model = new ResetPasswordViewModel { Email = email };
-            return View(model);
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
-        {
-            try
-            {
-                if (!ModelState.IsValid)
-                    return View(model);
-                
-                var user = await _userService.GetUserByEmailAsync(model.Email);
-                if (user == null)
-                {
-                    ModelState.AddModelError("Email", "No user found with this email.");
-                    return View(model);
-                }
-                
-                // Hash and update password
-                user.PasswordHash = _passwordHasher.HashPassword(user, model.NewPassword);
-                await _userService.UpdateUserAsync(user);
-                TempData["SuccessMessage"] = "Password reset successful! Please log in.";
-                return RedirectToAction("Login");
-            }
-            catch (Exception ex)
-            {
-                return HandleError(ex, "An error occurred while resetting your password.");
-            }
+            // Self-service reset isn't available yet (no email delivery is configured, and
+            // the previous flow reset passwords without verifying identity at all). Logged-in
+            // users can change their password from their profile instead.
+            TempData["SuccessMessage"] = "Self-service password reset isn't available yet. " +
+                "Please contact support to reset your password.";
+            return RedirectToAction("Login");
         }
 
         [HttpGet]

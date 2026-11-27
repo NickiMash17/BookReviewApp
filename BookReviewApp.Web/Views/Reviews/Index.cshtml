@@ -15,7 +15,7 @@
                     <div class="card shadow-sm h-100 review-card">
                         <div class="card-body">
                             <div class="d-flex align-items-center mb-3">
-                                <img src="@(review.User?.ProfilePictureUrl ?? "/images/placeholder.jpg")" class="rounded-circle me-3" style="width:48px;height:48px;object-fit:cover;" alt="Avatar of @review.User?.Username" />
+                                <img src="@(review.User?.ProfilePictureUrl ?? "/images/placeholder.jpg")" class="rounded-circle me-3" style="width:48px;height:48px;object-fit:cover;" alt="Avatar of @review.User?.Username" loading="lazy" />
                                 <div>
                                     <h6 class="mb-0">@review.User?.Username</h6>
                                     <small class="text-muted">@review.ReviewDate.ToString("MMM d, yyyy")</small>

@@ -132,6 +132,7 @@
                                 <div class="content-item-image">
                                     <img src="@((book.Title == "American Gods" || book.Title == "Harry Potter and the Prisoner of Azkaban") ? "/images/placeholder.jpg" : (book.CoverImageUrl ?? "/images/placeholder.jpg"))"
                                          alt="@book.Title"
+                                         loading="lazy"
                                          onerror="this.src='/images/placeholder.jpg'" />
                                 </div>
                                 <div class="content-item-info">

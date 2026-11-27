@@ -156,6 +156,7 @@
                             <img src="@(book.CoverImageUrl ?? "/images/placeholder.jpg")"
                                  class="img-fluid"
                                  alt="@book.Title"
+                                 loading="lazy"
                                  onerror="this.src='/images/placeholder.jpg'" />
                             <div class="book-overlay">
                                 <a asp-controller="Books" asp-action="Details" asp-route-id="@book.Id" 

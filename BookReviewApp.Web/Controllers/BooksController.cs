@@ -68,7 +68,7 @@ namespace BookReviewApp.Web.Controllers
             }
         }
 
-        [AllowAnonymous] // Allow anonymous access for development
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create()
         {
             try
@@ -84,7 +84,7 @@ namespace BookReviewApp.Web.Controllers
         }
 
         [HttpPost]
-        [AllowAnonymous] // Allow anonymous access for development
+        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Book book, IFormFile? CoverImage)
         {
@@ -134,7 +134,7 @@ namespace BookReviewApp.Web.Controllers
             }
         }
 
-        [AllowAnonymous] // Allow anonymous access for development
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(string id)
         {
             try
@@ -156,7 +156,7 @@ namespace BookReviewApp.Web.Controllers
         }
 
         [HttpPost]
-        [AllowAnonymous] // Allow anonymous access for development
+        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(string id, Book book)
         {

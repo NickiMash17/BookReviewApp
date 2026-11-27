@@ -58,14 +58,14 @@ namespace BookReviewApp.Web.Controllers
             }
         }
 
-        [AllowAnonymous] // Allow anonymous access for development
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();
         }
 
         [HttpPost]
-        [AllowAnonymous] // Allow anonymous access for development
+        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Author author)
         {
@@ -87,7 +87,7 @@ namespace BookReviewApp.Web.Controllers
             }
         }
 
-        [AllowAnonymous] // Allow anonymous access for development
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(string id)
         {
             try
@@ -107,7 +107,7 @@ namespace BookReviewApp.Web.Controllers
         }
 
         [HttpPost]
-        [AllowAnonymous] // Allow anonymous access for development
+        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(string id, Author author)
         {

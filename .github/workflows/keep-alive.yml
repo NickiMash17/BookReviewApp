@@ -1,0 +1,15 @@
+name: Keep Render app warm
+
+on:
+  schedule:
+    # Every 10 minutes. Render's free tier spins down after ~15 min idle,
+    # so this keeps it from ever fully sleeping.
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping live site
+        run: curl -fsS --max-time 60 https://bookreviewapp-wrpy.onrender.com/ > /dev/null
