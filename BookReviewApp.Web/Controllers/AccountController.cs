@@ -105,14 +105,21 @@ namespace BookReviewApp.Web.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginViewModel model)
         {
+            Console.WriteLine($"[LOGIN] POST received for '{model?.EmailOrUsername}'");
+
             if (!ModelState.IsValid)
+            {
+                Console.WriteLine("[LOGIN] ModelState invalid: " +
+                    string.Join("; ", ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage)));
                 return View(model);
+            }
 
             var user = await _userService.GetUserByEmailAsync(model.EmailOrUsername)
                        ?? await _userService.GetUserByUsernameAsync(model.EmailOrUsername);
-            
+
             if (user == null || !user.IsActive)
             {
+                Console.WriteLine($"[LOGIN] No active user found for '{model.EmailOrUsername}'");
                 ModelState.AddModelError("", "Invalid credentials or inactive account.");
                 TempData["ErrorMessage"] = "Invalid credentials or inactive account.";
                 return View(model);
@@ -120,6 +127,7 @@ namespace BookReviewApp.Web.Controllers
 
             if (!user.EmailConfirmed)
             {
+                Console.WriteLine($"[LOGIN] User '{user.Username}' has not confirmed their email");
                 ModelState.AddModelError("", "Please confirm your email before logging in.");
                 TempData["ErrorMessage"] = "Please confirm your email before logging in.";
                 return View(model);
@@ -128,13 +136,16 @@ namespace BookReviewApp.Web.Controllers
             var valid = await _userService.ValidateCredentialsAsync(user.Email, model.Password);
             if (!valid)
             {
+                Console.WriteLine($"[LOGIN] Password check failed for '{user.Username}'");
                 ModelState.AddModelError("", "Invalid credentials.");
                 TempData["ErrorMessage"] = "Invalid credentials.";
                 return View(model);
             }
 
             // Set authentication cookie
+            Console.WriteLine($"[LOGIN] Credentials valid for '{user.Username}', signing in");
             await SignInUser(user, model.RememberMe);
+            Console.WriteLine($"[LOGIN] Sign-in complete for '{user.Username}', redirecting to Home");
             TempData["SuccessMessage"] = $"Welcome back, {user.Username}!";
             return RedirectToAction("Index", "Home");
         }

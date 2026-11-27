@@ -139,6 +139,19 @@ forwardedHeadersOptions.KnownNetworks.Clear();
 forwardedHeadersOptions.KnownProxies.Clear();
 app.UseForwardedHeaders(forwardedHeadersOptions);
 
+// Temporary diagnostic: log every request to stdout so we can see whether
+// requests are reaching the app at all, and what scheme/proxy headers look like.
+app.Use(async (context, next) =>
+{
+    Console.WriteLine(
+        $"[REQUEST] {context.Request.Method} {context.Request.Path} " +
+        $"scheme={context.Request.Scheme} " +
+        $"xfproto={context.Request.Headers["X-Forwarded-Proto"]} " +
+        $"xfor={context.Request.Headers["X-Forwarded-For"]}");
+    await next();
+    Console.WriteLine($"[RESPONSE] {context.Request.Method} {context.Request.Path} -> {context.Response.StatusCode}");
+});
+
 // Configure the HTTP request pipeline
 if (!app.Environment.IsDevelopment())
 {
