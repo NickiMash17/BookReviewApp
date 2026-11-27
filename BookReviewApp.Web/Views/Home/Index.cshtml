@@ -104,21 +104,21 @@
     <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
         <div class="carousel-inner">
             <div class="carousel-item active">
-                <div class="testimonial-card p-4 text-center bg-white rounded shadow-sm mx-auto max-w-md">
+                <div class="testimonial-card p-4 text-center rounded shadow-sm mx-auto max-w-md">
                     <i class="bi bi-quote text-primary fs-1 mb-3"></i>
                     <p class="lead mb-3">“This app helped me discover so many amazing books and connect with fellow readers!”</p>
                     <div class="fw-bold">- Sarah, Book Lover</div>
                 </div>
             </div>
             <div class="carousel-item">
-                <div class="testimonial-card p-4 text-center bg-white rounded shadow-sm mx-auto max-w-md">
+                <div class="testimonial-card p-4 text-center rounded shadow-sm mx-auto max-w-md">
                     <i class="bi bi-quote text-primary fs-1 mb-3"></i>
                     <p class="lead mb-3">“The reviews and recommendations are spot on. I love the community feel!”</p>
                     <div class="fw-bold">- James, Avid Reader</div>
                 </div>
             </div>
             <div class="carousel-item">
-                <div class="testimonial-card p-4 text-center bg-white rounded shadow-sm mx-auto max-w-md">
+                <div class="testimonial-card p-4 text-center rounded shadow-sm mx-auto max-w-md">
                     <i class="bi bi-quote text-primary fs-1 mb-3"></i>
                     <p class="lead mb-3">“A beautiful, easy-to-use app for book lovers of all kinds.”</p>
                     <div class="fw-bold">- Priya, Literature Enthusiast</div>
@@ -263,7 +263,7 @@
     }
     
     .stat-card {
-        background: white;
+        background: var(--color-surface);
         border-radius: 15px;
         padding: 2rem;
         box-shadow: 0 10px 30px rgba(0,0,0,0.1);
@@ -282,19 +282,19 @@
     .stat-number {
         font-size: 2.5rem;
         font-weight: bold;
-        color: #333;
+        color: var(--color-text-heading);
         margin-bottom: 0.5rem;
     }
-    
+
     .stat-label {
-        color: #666;
+        color: var(--color-text-body);
         font-size: 1.1rem;
         margin: 0;
     }
     
     .section-title {
         font-weight: bold;
-        color: #333;
+        color: var(--color-text-heading);
         position: relative;
         padding-bottom: 1rem;
     }
@@ -312,7 +312,7 @@
     }
     
     .book-card {
-        background: white;
+        background: var(--color-surface);
         border-radius: 15px;
         overflow: hidden;
         box-shadow: 0 5px 15px rgba(0,0,0,0.1);
@@ -361,7 +361,7 @@
     .book-title {
         font-weight: bold;
         margin-bottom: 0.5rem;
-        color: #333;
+        color: var(--color-text-heading);
     }
     
     .book-author {
@@ -374,7 +374,7 @@
     }
     
     .category-card {
-        background: white;
+        background: var(--color-surface);
         border-radius: 15px;
         box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         transition: transform 0.3s ease;
@@ -391,5 +391,9 @@
     .cta-section {
         background: var(--brand-gradient);
         border-radius: 15px;
+    }
+
+    .testimonial-card {
+        background: var(--color-surface);
     }
 </style>

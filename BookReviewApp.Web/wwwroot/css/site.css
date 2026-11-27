@@ -136,7 +136,7 @@ body {
   transition: all 0.3s ease;
   margin: 0 0.25rem;
   position: relative;
-  color: #495057 !important;
+  color: var(--color-text-default) !important;
   white-space: nowrap;
 }
 
@@ -511,6 +511,25 @@ body {
 .form-control:focus {
     border-color: var(--brand-primary);
     box-shadow: 0 0 0 0.2rem rgba(var(--brand-primary-rgb), 0.25);
+}
+
+.input-group-text {
+    background: var(--color-border);
+    color: var(--color-text-default);
+    border-color: var(--color-border);
+}
+
+/* Bootstrap's generic .card (used by most form/detail pages, as opposed to our
+   .book-card/.author-card/.review-card) defaults to a hardcoded white background. */
+.card {
+    background-color: var(--color-surface);
+    color: var(--color-text-default);
+    border-color: var(--color-border);
+}
+
+.card-header, .card-footer {
+    background-color: rgba(var(--brand-primary-rgb), 0.03);
+    border-color: var(--color-border);
 }
 
 /* Modern Alert Styling */
