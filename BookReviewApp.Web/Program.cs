@@ -7,6 +7,7 @@ using BookReviewApp.Domain.Models;
 using BookReviewApp.Services.Implementations;
 using BookReviewApp.Services.Interfaces;
 using BookReviewApp.Web.Utilities;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -37,22 +38,15 @@ if (string.IsNullOrEmpty(connectionString))
     {
         // Try to get connection string from Azure App Service configuration
         connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection");
-        
+
         if (string.IsNullOrEmpty(connectionString))
         {
-            // Fallback to hardcoded Azure SQL Database connection string
-            var server = "bookreviewapp-sql-1755367448.database.windows.net";
-            var database = "BookReviewAppDB";
-            var userId = "bookreviewadmin";
-            var password = "BookReviewApp2025!";
-            
-            connectionString = $"Server={server};Database={database};User ID={userId};Password={password};Encrypt=true;TrustServerCertificate=false;";
-            Console.WriteLine("Using hardcoded Azure SQL Database connection");
+            throw new InvalidOperationException(
+                "No database connection string configured. Set the 'ConnectionStrings__DefaultConnection' " +
+                "app setting (or ConnectionStrings:DefaultConnection) in the App Service configuration.");
         }
-        else
-        {
-            Console.WriteLine("Using Azure App Service connection string");
-        }
+
+        Console.WriteLine("Using Azure App Service connection string");
     }
     else
     {
@@ -133,11 +127,22 @@ builder.Services.AddAuthentication("Cookies")
 
 var app = builder.Build();
 
+// Trust the reverse proxy's forwarded headers (Render, and similar platforms,
+// terminate TLS at the proxy and forward plain HTTP to the container).
+var forwardedHeadersOptions = new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+};
+// The container is only reachable through the host platform's own reverse proxy
+// (never directly from the internet), so the proxy's address isn't known in advance.
+forwardedHeadersOptions.KnownNetworks.Clear();
+forwardedHeadersOptions.KnownProxies.Clear();
+app.UseForwardedHeaders(forwardedHeadersOptions);
+
 // Configure the HTTP request pipeline
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    app.UseHttpsRedirection();
     app.UseHsts();
 }
 
