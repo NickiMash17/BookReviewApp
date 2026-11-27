@@ -5,6 +5,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>
+        // Apply any saved theme choice before first paint, to avoid a flash of the wrong theme.
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'dark' || saved === 'light') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (e) { /* localStorage unavailable (private mode, etc.) */ }
+        })();
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Book Review App</title>
@@ -124,6 +135,12 @@
 
                     <!-- Right Side Navigation -->
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <!-- Theme Toggle -->
+                        <li class="nav-item me-2">
+                            <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle dark mode">
+                                <i class="bi bi-moon-stars-fill" id="themeToggleIcon"></i>
+                            </button>
+                        </li>
                         @if (User.Identity?.IsAuthenticated ?? false)
                         {
                             var avatarUrl = "/images/placeholder.jpg";
@@ -172,7 +189,7 @@
                                 <ul class="dropdown-menu dropdown-menu-end user-dropdown shadow-lg" aria-labelledby="userDropdown">
                                     <li class="dropdown-header">
                                         <div class="d-flex align-items-center">
-                                            <img src="@avatarUrl" alt="Avatar" class="rounded-circle me-3" style="width:40px;height:40px;object-fit:cover;" />
+                                            <img src="@avatarUrl" alt="Avatar" class="rounded-circle me-3 avatar-sm" />
                                             <div>
                                                 <div class="fw-semibold">@User.Identity.Name</div>
                                                 <small class="text-muted">@User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Email)?.Value</small>
@@ -216,7 +233,7 @@
 
     <main role="main" class="container py-4">
         <!-- Toast notifications container -->
-        <div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 1055;"></div>
+        <div id="toast-container" class="position-fixed top-0 end-0 p-3 toast-container"></div>
         
         @if (TempData["SuccessMessage"] != null)
         {
@@ -235,7 +252,7 @@
         @RenderBody()
     </main>
 
-    <footer class="footer-blue mt-5 py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 1.5rem 1.5rem 0 0;">
+    <footer class="footer-blue mt-5 py-5">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">

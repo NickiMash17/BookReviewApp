@@ -8,12 +8,12 @@
         avatarUrl = $"https://api.dicebear.com/7.x/identicon/svg?seed={Uri.EscapeDataString(seed)}";
     }
 }
-<div class="container mt-5" style="max-width: 500px;">
+<div class="container mt-5 max-w-sm">
     <div class="card shadow-sm">
         <div class="card-body">
             <h2 class="mb-4 text-center">My Profile</h2>
             <div class="text-center mb-4">
-                <img src="@avatarUrl" alt="Profile picture of @Model.Username" class="rounded-circle shadow" style="width: 100px; height: 100px; object-fit: cover; border: 3px solid #e0e7ff; background: #f8f9fa;" />
+                <img src="@avatarUrl" alt="Profile picture of @Model.Username" class="rounded-circle shadow avatar-xl" />
                 @if (Model.ProfilePictureUrl != null)
                 {
                     <form asp-action="RemoveAvatar" method="post" class="d-inline">
@@ -64,7 +64,7 @@
     </div>
 </div>
 <!-- My Reviews Section -->
-<div class="container mt-5" style="max-width: 900px;">
+<div class="container mt-5 max-w-lg">
     <div class="card shadow-sm">
         <div class="card-body">
             <h3 class="mb-4 text-center"><i class="bi bi-star-half text-warning"></i> My Reviews</h3>
@@ -115,7 +115,7 @@
             else
             {
                 <div class="text-center py-4">
-                    <i class="bi bi-star" style="font-size: 2rem; color: #6c757d;"></i>
+                    <i class="bi bi-star icon-md text-muted"></i>
                     <h5 class="mt-2 text-muted">You haven't written any reviews yet.</h5>
                 </div>
             }

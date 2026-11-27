@@ -41,7 +41,7 @@
                         <span class="d-block mt-3 fs-5">Welcome back, <span class="fw-bold">@User.Identity.Name</span>!</span>
                     }
                 </div>
-                <form asp-controller="Books" asp-action="Index" method="get" class="d-flex justify-content-center mt-3" style="max-width: 500px; margin: 0 auto;">
+                <form asp-controller="Books" asp-action="Index" method="get" class="d-flex justify-content-center mt-3 mx-auto max-w-sm">
                     <input type="text" name="search" class="form-control form-control-lg me-2" placeholder="Search for books, authors, or genres..." aria-label="Search books">
                     <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-search"></i></button>
                 </form>
@@ -104,21 +104,21 @@
     <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
         <div class="carousel-inner">
             <div class="carousel-item active">
-                <div class="testimonial-card p-4 text-center bg-white rounded shadow-sm mx-auto" style="max-width: 600px;">
+                <div class="testimonial-card p-4 text-center bg-white rounded shadow-sm mx-auto max-w-md">
                     <i class="bi bi-quote text-primary fs-1 mb-3"></i>
                     <p class="lead mb-3">“This app helped me discover so many amazing books and connect with fellow readers!”</p>
                     <div class="fw-bold">- Sarah, Book Lover</div>
                 </div>
             </div>
             <div class="carousel-item">
-                <div class="testimonial-card p-4 text-center bg-white rounded shadow-sm mx-auto" style="max-width: 600px;">
+                <div class="testimonial-card p-4 text-center bg-white rounded shadow-sm mx-auto max-w-md">
                     <i class="bi bi-quote text-primary fs-1 mb-3"></i>
                     <p class="lead mb-3">“The reviews and recommendations are spot on. I love the community feel!”</p>
                     <div class="fw-bold">- James, Avid Reader</div>
                 </div>
             </div>
             <div class="carousel-item">
-                <div class="testimonial-card p-4 text-center bg-white rounded shadow-sm mx-auto" style="max-width: 600px;">
+                <div class="testimonial-card p-4 text-center bg-white rounded shadow-sm mx-auto max-w-md">
                     <i class="bi bi-quote text-primary fs-1 mb-3"></i>
                     <p class="lead mb-3">“A beautiful, easy-to-use app for book lovers of all kinds.”</p>
                     <div class="fw-bold">- Priya, Literature Enthusiast</div>
@@ -241,7 +241,7 @@
 
 <style>
     .hero-section {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: var(--brand-gradient);
         position: relative;
         overflow: hidden;
     }
@@ -307,7 +307,7 @@
         transform: translateX(-50%);
         width: 60px;
         height: 3px;
-        background: linear-gradient(90deg, #667eea, #764ba2);
+        background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
         border-radius: 2px;
     }
     
@@ -389,7 +389,7 @@
     }
     
     .cta-section {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: var(--brand-gradient);
         border-radius: 15px;
     }
 </style>

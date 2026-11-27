@@ -195,6 +195,35 @@
         });
     }
 
+    // Theme toggle (light/dark), persisted in localStorage
+    function initThemeToggle() {
+        const btn = document.getElementById('themeToggleBtn');
+        const icon = document.getElementById('themeToggleIcon');
+        if (!btn || !icon) return;
+
+        function currentTheme() {
+            const explicit = document.documentElement.getAttribute('data-theme');
+            if (explicit === 'dark' || explicit === 'light') return explicit;
+            return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
+        function updateIcon() {
+            const isDark = currentTheme() === 'dark';
+            icon.className = isDark ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+        }
+
+        btn.addEventListener('click', function () {
+            const next = currentTheme() === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try {
+                localStorage.setItem('theme', next);
+            } catch (e) { /* localStorage unavailable (private mode, etc.) */ }
+            updateIcon();
+        });
+
+        updateIcon();
+    }
+
     // Initialize testimonial carousel
     function initTestimonialCarousel() {
         const carousel = document.getElementById('testimonialCarousel');
@@ -482,6 +511,7 @@
         initNavigationActiveStates();
         animateStats();
         initTestimonialCarousel();
+        initThemeToggle();
 
         // Show success/error messages as toasts if they exist
         const successMessage = document.querySelector('.alert-success');

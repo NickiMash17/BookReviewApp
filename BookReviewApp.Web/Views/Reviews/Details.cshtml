@@ -8,7 +8,7 @@
             <div class="card shadow-lg review-details-card">
                 <div class="card-body">
                     <div class="d-flex align-items-center mb-4">
-                        <img src="@(Model.User?.ProfilePictureUrl ?? "/images/placeholder.jpg")" class="rounded-circle me-3" style="width:64px;height:64px;object-fit:cover;" alt="Avatar of @Model.User?.Username" />
+                        <img src="@(Model.User?.ProfilePictureUrl ?? "/images/placeholder.jpg")" class="rounded-circle me-3 avatar-lg" alt="Avatar of @Model.User?.Username" />
                         <div>
                             <h4 class="mb-0">@Model.User?.Username</h4>
                             <small class="text-muted">@Model.ReviewDate.ToString("MMM d, yyyy")</small>

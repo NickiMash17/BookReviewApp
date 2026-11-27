@@ -52,7 +52,7 @@
                      data-name="@author.Name.ToLower()" 
                      data-biography="@(author.Biography?.ToLower() ?? "")">
                     <div class="author-card h-100">
-                        <div class="author-photo-wrapper d-flex justify-content-center align-items-center" style="height: 250px;">
+                        <div class="author-photo-wrapper d-flex justify-content-center align-items-center">
                             <img src="@(string.IsNullOrEmpty(author.PhotoUrl) ? "/images/placeholder.jpg" : author.PhotoUrl)" 
                                  class="author-photo fade-in" 
                                  alt="Photo of @author.Name"
@@ -128,7 +128,7 @@
         
         <!-- No Results Message -->
         <div id="noResults" class="text-center py-5" style="display: none;">
-            <i class="bi bi-search" style="font-size: 4rem; color: #6c757d;"></i>
+            <i class="bi bi-search empty-state-icon"></i>
             <h3 class="mt-3 text-muted">No authors found</h3>
             <p class="text-muted">Try adjusting your search criteria</p>
         </div>
@@ -136,7 +136,7 @@
     else
     {
         <div class="text-center py-5">
-            <i class="bi bi-people" style="font-size: 4rem; color: #6c757d;"></i>
+            <i class="bi bi-people empty-state-icon"></i>
             <h2 class="mt-3 text-muted">No Authors Found</h2>
             <p class="text-muted">Get started by adding your first author to the library.</p>
             <a asp-action="Create" class="btn btn-success" aria-label="Add your first author">

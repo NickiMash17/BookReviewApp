@@ -11,18 +11,18 @@
     }
     .privacy-card {
         animation: fadeInUp 1s cubic-bezier(0.23, 1, 0.32, 1);
-        box-shadow: 0 8px 32px rgba(102,126,234,0.12);
+        box-shadow: 0 8px 32px rgba(var(--brand-primary-rgb), 0.12);
         border: none;
         border-radius: 18px;
     }
     .privacy-icon {
         font-size: 2.5rem;
-        color: #667eea;
+        color: var(--brand-primary);
         margin-bottom: 0.5rem;
     }
     .privacy-quote {
-        background: linear-gradient(90deg, #667eea11, #764ba211);
-        border-left: 4px solid #667eea;
+        background: linear-gradient(90deg, rgba(var(--brand-primary-rgb), 0.07), rgba(var(--brand-secondary-rgb), 0.07));
+        border-left: 4px solid var(--brand-primary);
         font-style: italic;
         color: #444;
         padding: 1rem 1.5rem;
